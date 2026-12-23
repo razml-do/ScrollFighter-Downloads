@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/fighter_view.gd" id="1_view"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nose"]
+size = Vector3(0.2, 0.15, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_nose"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+
+[node name="FighterView" type="Node3D"]
+script = ExtResource("1_view")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_nose")
+surface_material_override/0 = SubResource("Mat_nose")

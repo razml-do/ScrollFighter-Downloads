@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/hitbox_data.gd" id="2_hitbox"]
+
+[sub_resource type="Resource" id="Resource_burst_hitbox"]
+script = ExtResource("2_hitbox")
+forward = 0
+up = 900
+radius = 1600
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"burst"
+startup = 4
+active = 4
+recovery = 30
+hitstop = 0
+damage = 0
+hitstun = 40
+knockback_speed = 160
+mana_on_hit = 0
+launch_velocity = 0
+juggle_lift = 0
+juggle_push = 0
+juggle_hover = 0
+knockback_away = true
+block_hitstop = 0
+blockstun = 12
+chip_damage = 0
+block_pushback_speed = 100
+mana_on_block = 0
+hitbox = SubResource("Resource_burst_hitbox")
+invulnerable_frames = 8
+chain_frame = 1
+chain_window_end = 0

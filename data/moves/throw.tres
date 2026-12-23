@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/hitbox_data.gd" id="2_hitbox"]
+
+[sub_resource type="Resource" id="Resource_throw_hitbox"]
+script = ExtResource("2_hitbox")
+forward = 600
+up = 1000
+radius = 300
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"throw"
+startup = 12
+active = 2
+recovery = 28
+hitstop = 0
+damage = 120
+hitstun = 0
+knockback_speed = 0
+mana_on_hit = 15
+block_hitstop = 0
+mana_on_block = 0
+hitbox = SubResource("Resource_throw_hitbox")
+throw_input = 18
+throw_hold_distance = 650
+throw_break_window = 18
+throw_hold_frames = 90
+throw_turn_frames = 14
+throw_toss_frames = 16
+throw_distance = 1200
+throw_lift = 350
+throw_arc_height = 700
+throw_recovery = 16
+throw_break_pushback = 80
+throw_break_stun = 18

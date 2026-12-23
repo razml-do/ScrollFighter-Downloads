@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/match.gd" id="1_match"]
+[ext_resource type="Script" path="res://game/follow_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/fighter_view.tscn" id="3_view"]
+[ext_resource type="Resource" path="res://data/fighters/greybox_fighter.tres" id="4_fighter"]
+[ext_resource type="Shader" path="res://scenes/greybox_grid.gdshader" id="5_grid"]
+[ext_resource type="Script" path="res://game/debug_boxes.gd" id="6_debug"]
+[ext_resource type="Script" path="res://game/debug_hud.gd" id="7_hud"]
+[ext_resource type="Script" path="res://game/projectile_views.gd" id="8_projectiles"]
+[ext_resource type="Script" path="res://game/sound_effects.gd" id="9_sfx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMat_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(20.8, 20.8)
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+shader = ExtResource("5_grid")
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_x"]
+size = Vector3(0.4, 2.5, 21.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_z"]
+size = Vector3(21.6, 2.5, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.55, 0.6, 0.7, 0.35)
+
+[node name="Arena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0, -0.5, -0.383, 0.6428, -0.6634, 0.3214, 0.766, 0.5567, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="WallPosX" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 1.25, 0)
+mesh = SubResource("BoxMesh_wall_x")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="WallNegX" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 1.25, 0)
+mesh = SubResource("BoxMesh_wall_x")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="WallPosZ" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 10.6)
+mesh = SubResource("BoxMesh_wall_z")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="WallNegZ" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -10.6)
+mesh = SubResource("BoxMesh_wall_z")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="Player" parent="." instance=ExtResource("3_view")]
+body_color = Color(0.25, 0.5, 0.9, 1)
+
+[node name="Dummy" parent="." instance=ExtResource("3_view")]
+body_color = Color(0.75, 0.75, 0.72, 1)
+
+[node name="Projectiles" type="Node3D" parent="."]
+script = ExtResource("8_projectiles")
+
+[node name="SoundEffects" type="Node" parent="."]
+script = ExtResource("9_sfx")
+
+[node name="FollowCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+current = true
+script = ExtResource("2_camera")
+target = NodePath("../Player")
+
+[node name="Match" type="Node" parent="." node_paths=PackedStringArray("player_view", "dummy_view", "camera", "projectile_views", "sound_effects")]
+script = ExtResource("1_match")
+player_data = ExtResource("4_fighter")
+dummy_data = ExtResource("4_fighter")
+player_view = NodePath("../Player")
+dummy_view = NodePath("../Dummy")
+camera = NodePath("../FollowCamera")
+projectile_views = NodePath("../Projectiles")
+sound_effects = NodePath("../SoundEffects")
+
+[node name="DebugBoxes" type="MeshInstance3D" parent="." node_paths=PackedStringArray("match_node")]
+script = ExtResource("6_debug")
+match_node = NodePath("../Match")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="DebugHud" type="Control" parent="Hud" node_paths=PackedStringArray("match_node")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_hud")
+match_node = NodePath("../../Match")

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="FighterData" format=3]
+
+[ext_resource type="Script" path="res://data/fighter_data.gd" id="1_fighter"]
+[ext_resource type="Resource" path="res://data/moves/jab.tres" id="2_jab"]
+[ext_resource type="Resource" path="res://data/moves/punch_2.tres" id="3_punch_2"]
+[ext_resource type="Resource" path="res://data/moves/launcher.tres" id="4_launcher"]
+[ext_resource type="Resource" path="res://data/moves/kick.tres" id="5_kick"]
+[ext_resource type="Resource" path="res://data/scrolls/initiate_scroll.tres" id="6_scroll"]
+[ext_resource type="Resource" path="res://data/moves/burst.tres" id="7_burst"]
+[ext_resource type="Resource" path="res://data/exo_cores/tremor_core.tres" id="8_tremor"]
+[ext_resource type="Resource" path="res://data/moves/punch_3.tres" id="9_punch_3"]
+[ext_resource type="Resource" path="res://data/moves/getup_kick.tres" id="10_getup_kick"]
+[ext_resource type="Resource" path="res://data/moves/throw.tres" id="12_throw"]
+[ext_resource type="Resource" path="res://data/moves/air_punch.tres" id="14_air_punch"]
+[ext_resource type="Resource" path="res://data/moves/air_kick.tres" id="15_air_kick"]
+[ext_resource type="Resource" path="res://data/moves/hammer_kick.tres" id="16_hammer_kick"]
+
+[resource]
+script = ExtResource("1_fighter")
+display_name = "Greybox"
+max_hp = 1000
+max_mana = 100
+walk_speed = 100
+jump_velocity = 150
+gravity = 9
+ground_friction = 6
+turn_speed = 512
+juggle_gravity = 6
+juggle_fall_gravity = 6
+juggle_min_bump = 150
+juggle_ceiling = 1400
+juggle_height = 900
+air_friction = 2
+juggle_push_growth = 16
+max_juggle_hits = 15
+tech_window = 8
+tech_roll_frames = 28
+tech_roll_speed = 52
+tech_roll_invulnerable = 25
+down_min_frames = 12
+down_max_frames = 70
+ground_roll_frames = 28
+ground_roll_speed = 38
+getup_frames = 14
+getup_step_speed = 40
+hurtbox_radius = 400
+hurtbox_height = 1800
+moves = [ExtResource("2_jab"), ExtResource("3_punch_2"), ExtResource("4_launcher"), ExtResource("5_kick"), ExtResource("7_burst"), ExtResource("9_punch_3"), ExtResource("10_getup_kick"), ExtResource("12_throw"), ExtResource("14_air_punch"), ExtResource("15_air_kick"), ExtResource("16_hammer_kick")]
+neutral_punch = ExtResource("2_jab")
+neutral_kick = ExtResource("5_kick")
+burst = ExtResource("7_burst")
+getup_attack = ExtResource("10_getup_kick")
+throw_move = ExtResource("12_throw")
+air_punch = ExtResource("14_air_punch")
+air_kick = ExtResource("15_air_kick")
+scroll = ExtResource("6_scroll")
+exo_cores = [ExtResource("8_tremor")]

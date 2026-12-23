@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExoCoreData" format=3]
+
+[ext_resource type="Script" path="res://data/exo_core_data.gd" id="1_exo"]
+[ext_resource type="Resource" path="res://data/moves/ground_ring.tres" id="2_ground_ring"]
+[ext_resource type="Resource" path="res://data/moves/fault_line.tres" id="3_fault_line"]
+
+[resource]
+script = ExtResource("1_exo")
+display_name = "Tremor Core"
+transform_frames = 70
+reveal_frame = 35
+ability_1 = ExtResource("2_ground_ring")
+ability_2 = ExtResource("3_fault_line")
+mana_drain_interval = 60
+damage_taken_percent = 100

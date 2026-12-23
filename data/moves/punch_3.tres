@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/hitbox_data.gd" id="2_hitbox"]
+
+[sub_resource type="Resource" id="Resource_punch_3_hitbox"]
+script = ExtResource("2_hitbox")
+forward = 900
+up = 1150
+radius = 450
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"punch_3"
+startup = 12
+active = 3
+recovery = 20
+advance = 150
+hitstop = 0
+damage = 55
+hitstun = 20
+knockback_speed = 40
+mana_on_hit = 12
+juggle_push = 10
+knockdown = true
+spike_velocity = 120
+block_hitstop = 0
+blockstun = 12
+chip_damage = 0
+block_pushback_speed = 40
+mana_on_block = 6
+exo_cancel_window_end = 35
+hitbox = SubResource("Resource_punch_3_hitbox")

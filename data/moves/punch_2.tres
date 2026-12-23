@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/hitbox_data.gd" id="2_hitbox"]
+[ext_resource type="Resource" path="res://data/moves/hammer_kick.tres" id="4_next_kick"]
+[ext_resource type="Resource" path="res://data/moves/launcher.tres" id="5_next_punch"]
+
+[sub_resource type="Resource" id="Resource_punch_2_hitbox"]
+script = ExtResource("2_hitbox")
+forward = 900
+up = 1200
+radius = 400
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"punch_2"
+startup = 6
+active = 3
+recovery = 14
+advance = 200
+hitstop = 0
+damage = 40
+hitstun = 20
+knockback_speed = 30
+mana_on_hit = 10
+launch_velocity = 0
+juggle_lift = 350
+juggle_push = 10
+juggle_hover = 5
+block_hitstop = 0
+blockstun = 14
+chip_damage = 0
+block_pushback_speed = 30
+mana_on_block = 5
+hitbox = SubResource("Resource_punch_2_hitbox")
+next_on_punch = ExtResource("5_next_punch")
+next_on_kick = ExtResource("4_next_kick")
+chain_frame = 12
+chain_window_end = 20
+special_cancel_frame = 10
+special_cancel_window_end = 18
+exo_cancel_window_end = 23

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/hitbox_data.gd" id="2_hitbox"]
+
+[sub_resource type="Resource" id="Resource_rising_dragon_hitbox"]
+script = ExtResource("2_hitbox")
+forward = 600
+up = 1500
+radius = 500
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"rising_dragon"
+startup = 5
+active = 8
+recovery = 45
+advance = 150
+rise_velocity = 150
+rise_forward = 20
+landing_recovery = 20
+hitstop = 0
+damage = 110
+hitstun = 20
+knockback_speed = 80
+mana_on_hit = 15
+launch_velocity = 110
+juggle_lift = 100
+juggle_push = 60
+juggle_hover = 0
+block_hitstop = 0
+blockstun = 14
+chip_damage = 0
+block_pushback_speed = 30
+mana_on_block = 6
+invulnerable_frames = 2
+hitbox = SubResource("Resource_rising_dragon_hitbox")

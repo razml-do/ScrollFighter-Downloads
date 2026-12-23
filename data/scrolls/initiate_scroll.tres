@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ScrollData" format=3]
+
+[ext_resource type="Script" path="res://data/scroll_data.gd" id="1_scroll"]
+[ext_resource type="Resource" path="res://data/moves/focus_bolt.tres" id="2_focus_bolt"]
+[ext_resource type="Resource" path="res://data/moves/dash_uppercut.tres" id="3_dash_uppercut"]
+[ext_resource type="Resource" path="res://data/moves/air_bolt.tres" id="4_air_bolt"]
+[ext_resource type="Resource" path="res://data/moves/rising_dragon.tres" id="5_rising_dragon"]
+[ext_resource type="Resource" path="res://data/moves/push_kick.tres" id="6_push_kick"]
+
+[resource]
+script = ExtResource("1_scroll")
+display_name = "Initiate Scroll"
+special_attack = ExtResource("2_focus_bolt")
+air_special = ExtResource("4_air_bolt")
+moves = [ExtResource("2_focus_bolt"), ExtResource("3_dash_uppercut"), ExtResource("4_air_bolt"), ExtResource("5_rising_dragon"), ExtResource("6_push_kick")]
+punch_kick_attack = ExtResource("5_rising_dragon")
+dash_speed = 250
+dash_frames = 10
+dash_recovery = 8
+dash_attack = ExtResource("3_dash_uppercut")
+dash_kick_attack = ExtResource("6_push_kick")
+air_dash_speed = 200
+air_dash_frames = 10
+air_dash_end_speed = 60

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/hitbox_data.gd" id="2_hitbox"]
+
+[sub_resource type="Resource" id="Resource_air_punch_hitbox"]
+script = ExtResource("2_hitbox")
+forward = 650
+up = 700
+radius = 400
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"air_punch"
+startup = 6
+active = 4
+recovery = 14
+air_move = true
+hitstop = 0
+damage = 35
+hitstun = 16
+knockback_speed = 30
+mana_on_hit = 6
+juggle_lift = 250
+juggle_push = 10
+juggle_hover = 5
+block_hitstop = 0
+blockstun = 10
+block_pushback_speed = 30
+mana_on_block = 3
+hitbox = SubResource("Resource_air_punch_hitbox")

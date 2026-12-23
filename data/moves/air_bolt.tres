@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/projectile_data.gd" id="2_projectile"]
+
+[sub_resource type="Resource" id="Resource_air_bolt_projectile"]
+script = ExtResource("2_projectile")
+forward = 500
+up = 700
+radius = 320
+speed = 120
+drop = 80
+lifetime = 60
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"air_bolt"
+startup = 10
+active = 1
+recovery = 20
+air_move = true
+hang = true
+hitstop = 0
+damage = 60
+hitstun = 20
+knockback_speed = 40
+mana_on_hit = 10
+juggle_lift = 300
+juggle_push = 10
+juggle_hover = 5
+block_hitstop = 0
+blockstun = 16
+chip_damage = 6
+block_pushback_speed = 40
+mana_on_block = 5
+projectile = SubResource("Resource_air_bolt_projectile")

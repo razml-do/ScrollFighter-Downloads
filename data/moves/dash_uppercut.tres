@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://data/move_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/hitbox_data.gd" id="2_hitbox"]
+
+[sub_resource type="Resource" id="Resource_dash_uppercut_hitbox"]
+script = ExtResource("2_hitbox")
+forward = 900
+up = 1150
+radius = 450
+
+[resource]
+script = ExtResource("1_move")
+move_name = &"dash_uppercut"
+startup = 10
+active = 4
+recovery = 22
+advance = 350
+hitstop = 0
+damage = 60
+hitstun = 12
+knockback_speed = 20
+mana_on_hit = 15
+launch_velocity = 140
+juggle_lift = 550
+juggle_push = 10
+juggle_hover = 10
+block_hitstop = 0
+blockstun = 10
+chip_damage = 0
+block_pushback_speed = 40
+mana_on_block = 6
+hitbox = SubResource("Resource_dash_uppercut_hitbox")
+exo_cancel_window_end = 34
