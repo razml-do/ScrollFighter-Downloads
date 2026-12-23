@@ -236,12 +236,14 @@ var _log_round: int = 1
 
 
 func _online_tick() -> void:
-	var input: InputFrame = _online_bot.next_input(session.sim) if _online_bot != null else InputSampler.sample(camera.yaw)
-	var code: int = BattleLog.encode_input(input)
-	if _toggle_damage_pending:
-		code |= RollbackSession.META_TOGGLE_DAMAGE
-		_toggle_damage_pending = false
-	session.add_local_input(code)
+	# After a wait the last input is still unplayed: sample no new one.
+	if session.wants_local_input():
+		var input: InputFrame = _online_bot.next_input(session.sim) if _online_bot != null else InputSampler.sample(camera.yaw)
+		var code: int = BattleLog.encode_input(input)
+		if _toggle_damage_pending:
+			code |= RollbackSession.META_TOGGLE_DAMAGE
+			_toggle_damage_pending = false
+		session.add_local_input(code)
 	net.send_inputs()
 	if session == null:
 		return  # Timed out just now.

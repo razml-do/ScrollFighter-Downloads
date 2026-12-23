@@ -22,8 +22,8 @@ signal stopped(reason: String)
 signal desynced(frame: int)
 
 const DEFAULT_PORT: int = 7777
-const PROTOCOL: int = 1
-const MAX_SEND: int = 40
+const PROTOCOL: int = 2
+const MAX_SEND: int = 60
 ## Ticks without hearing from the other side before giving up.
 const TIMEOUT_TICKS: int = 300
 

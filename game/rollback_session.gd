@@ -14,6 +14,8 @@ extends RefCounted
 ## - It won't run more than MAX_PREDICTION frames past the last confirmed
 ##   remote input (it stalls instead), and it gives up a frame now and then
 ##   when it's running ahead of the other side, so both stay in step.
+##   While it waits it takes no new local inputs (wants_local_input), or they
+##   would queue up and every wait would add input delay for good.
 ## - `on_confirmed` is called for every frame, in order, once both inputs are
 ##   final and the sim has played it with them: (frame, code0, code1,
 ##   state after the frame). The battle log records from there, so it only
@@ -23,11 +25,15 @@ extends RefCounted
 ## a match setting change carried in the input, so both sides (and replays
 ## after a rollback) apply it on the same frame.
 
-const MAX_PREDICTION: int = 8
+const MAX_PREDICTION: int = 12
 const META_TOGGLE_DAMAGE: int = 1 << 24
 const INPUT_MASK: int = (1 << 24) - 1
-## Frames between sync stalls, at most one per this many.
-const SYNC_STALL_SPACING: int = 6
+## How far ahead we run is averaged over this many ticks, so network jitter
+## alone doesn't make both sides wait for each other.
+const SYNC_WINDOW: int = 20
+## Ticks between sync stalls, and the most of them made per window.
+const SYNC_STALL_SPACING: int = 3
+const SYNC_MAX_STALLS: int = 4
 
 var sim: CombatSim
 var local_index: int = 0
@@ -54,7 +60,12 @@ var _local_next: int = 0
 ## The remote side's frame and how far it said it was ahead of us.
 var _remote_frame: int = 0
 var _remote_advantage: int = 0
-var _last_sync_stall: int = -100
+## Sum and count of the lead samples in the current window, the sync stalls
+## still to make, and ticks until the next one.
+var _lead_sum: int = 0
+var _lead_samples: int = 0
+var _sync_owed: int = 0
+var _sync_wait: int = 0
 
 ## Stats, for the HUD.
 var rollbacks: int = 0
@@ -81,9 +92,17 @@ func remote_index() -> int:
 	return 1 - local_index
 
 
+## False while the last tick's input is still waiting to be played (the
+## session stalled): the next one must not be added yet.
+func wants_local_input() -> bool:
+	return _local_next <= frame + input_delay
+
+
 ## The local player's input sampled this tick (plays input_delay frames
-## from now). Returns the frame it was given.
+## from now). Returns the frame it was given, or -1 if it wasn't wanted.
 func add_local_input(code: int) -> int:
+	if not wants_local_input():
+		return -1
 	var f: int = _local_next
 	_inputs[local_index][f] = code
 	_local_next += 1
@@ -140,14 +159,33 @@ func advance() -> bool:
 	if frame - remote_confirmed > MAX_PREDICTION:
 		stalls += 1
 		return false
-	# Running ahead of the other side: let it catch up, a frame at a time.
-	if (local_advantage() - _remote_advantage) / 2 >= 1 and frame - _last_sync_stall >= SYNC_STALL_SPACING:
-		_last_sync_stall = frame
+	if _sync_stall():
 		stalls += 1
 		return false
 	_play_frame()
 	_flush_confirmed()
 	return true
+
+
+## Running ahead of the other side (on average over the window): true when
+## this tick should be given up to let it catch up, a frame at a time.
+func _sync_stall() -> bool:
+	if _sync_owed > 0:
+		_sync_wait -= 1
+		if _sync_wait > 0:
+			return false
+		_sync_owed -= 1
+		_sync_wait = SYNC_STALL_SPACING
+		return true
+	_lead_sum += local_advantage() - _remote_advantage
+	_lead_samples += 1
+	if _lead_samples >= SYNC_WINDOW:
+		# Each side sees the gap from its own end, so half of it is our lead.
+		_sync_owed = clampi(_lead_sum / (2 * SYNC_WINDOW), 0, SYNC_MAX_STALLS)
+		_sync_wait = 0
+		_lead_sum = 0
+		_lead_samples = 0
+	return false
 
 
 func _play_frame() -> void:
